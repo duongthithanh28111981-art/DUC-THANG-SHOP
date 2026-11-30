@@ -48,7 +48,7 @@ class MainActivity : Activity() {
         root.addView(title)
 
         val subtitle = TextView(this).apply {
-            text = "GAMING OPTIMIZER V1"
+            text = "GAMING OPTIMIZER V1.1"
             textSize = 13f
             setTextColor(Color.GRAY)
             gravity = Gravity.CENTER
@@ -56,6 +56,18 @@ class MainActivity : Activity() {
         }
 
         root.addView(subtitle)
+
+        val banner = TextView(this).apply {
+            text = "WELCOME TO DUC THANG SHOP"
+            textSize = 15f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(dp(12), dp(15), dp(12), dp(15))
+            setBackgroundColor(dark)
+        }
+
+        root.addView(banner)
 
         touch = createSwitch(
             root,
@@ -91,7 +103,7 @@ class MainActivity : Activity() {
         game = Spinner(this)
 
         val games = listOf(
-            "Free Fire",
+            "Free Fire Việt Nam",
             "Free Fire MAX"
         )
 
@@ -211,10 +223,10 @@ class MainActivity : Activity() {
         sensitivity.isChecked = true
         crosshair.isChecked = true
 
-        val packageName = if (game.selectedItemPosition == 0) {
-            "com.dts.freefireth"
-        } else {
-            "com.dts.freefiremax"
+        val packageName = when (game.selectedItemPosition) {
+            0 -> "com.garena.ffvn"
+            1 -> "com.dts.freefiremax"
+            else -> "com.garena.ffvn"
         }
 
         val launchIntent =
@@ -234,7 +246,7 @@ class MainActivity : Activity() {
 
             Toast.makeText(
                 this,
-                "CHƯA TÌM THẤY GAME!",
+                "KHÔNG TÌM THẤY GAME! HÃY KIỂM TRA CÀI ĐẶT.",
                 Toast.LENGTH_LONG
             ).show()
         }
