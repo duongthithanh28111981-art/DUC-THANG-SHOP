@@ -2,7 +2,6 @@ package com.ducthangshop.optimizer
 
 import android.app.Activity
 import android.os.Bundle
-import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
 import android.view.Gravity
@@ -22,6 +21,10 @@ class MainActivity : Activity() {
     private lateinit var crosshair: Switch
     private lateinit var game: Spinner
 
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -30,13 +33,13 @@ class MainActivity : Activity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.rgb(245,245,247))
-            setPadding(20,20,20,20)
+            setBackgroundColor(Color.rgb(245, 245, 247))
+            setPadding(dp(20), dp(20), dp(20), dp(20))
         }
 
         val title = TextView(this).apply {
             text = "DUC THANG SHOP"
-            textSize = 26f
+            textSize = 27f
             setTextColor(red)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
@@ -49,7 +52,7 @@ class MainActivity : Activity() {
             textSize = 13f
             setTextColor(Color.GRAY)
             gravity = Gravity.CENTER
-            setPadding(0,10,0,20)
+            setPadding(0, dp(10), 0, dp(20))
         }
 
         root.addView(subtitle)
@@ -80,7 +83,7 @@ class MainActivity : Activity() {
             textSize = 17f
             setTextColor(red)
             typeface = Typeface.DEFAULT_BOLD
-            setPadding(0,25,0,10)
+            setPadding(0, dp(25), 0, dp(10))
         }
 
         root.addView(label)
@@ -100,8 +103,9 @@ class MainActivity : Activity() {
 
         root.addView(game)
 
-        val apply = Button(this).apply {
+        val applyButton = Button(this).apply {
             text = "ÁP DỤNG & MỞ GAME"
+            textSize = 15f
             setTextColor(Color.WHITE)
             setBackgroundColor(red)
 
@@ -110,24 +114,34 @@ class MainActivity : Activity() {
             }
         }
 
-        val params = LinearLayout.LayoutParams(
-            -1,
-            -2
+        val buttonParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
         )
 
-        params.topMargin = 25
+        buttonParams.topMargin = dp(25)
 
-        root.addView(apply, params)
+        root.addView(applyButton, buttonParams)
 
         val footer = TextView(this).apply {
             text = "NO ROOT • NO SHIZUKU"
             textSize = 12f
             setTextColor(Color.GRAY)
             gravity = Gravity.CENTER
-            setPadding(0,20,0,0)
+            setPadding(0, dp(20), 0, 0)
         }
 
         root.addView(footer)
+
+        val note = TextView(this).apply {
+            text = "Các chế độ quản lý trong ứng dụng, không trực tiếp thay đổi thông số cảm ứng hoặc tâm ngắm của game."
+            textSize = 11f
+            setTextColor(Color.GRAY)
+            gravity = Gravity.CENTER
+            setPadding(0, dp(12), 0, 0)
+        }
+
+        root.addView(note)
 
         val scroll = ScrollView(this)
         scroll.addView(root)
@@ -145,8 +159,8 @@ class MainActivity : Activity() {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.WHITE)
-            setPadding(15,15,15,15)
-            elevation = 3f
+            setPadding(dp(15), dp(15), dp(15), dp(15))
+            elevation = dp(3).toFloat()
         }
 
         val toggle = Switch(this).apply {
@@ -176,4 +190,53 @@ class MainActivity : Activity() {
             setTextColor(Color.GRAY)
         }
 
-        card.addView
+        card.addView(toggle)
+        card.addView(desc)
+
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+
+        params.topMargin = dp(15)
+
+        root.addView(card, params)
+
+        return toggle
+    }
+
+    private fun applyGame() {
+
+        touch.isChecked = true
+        sensitivity.isChecked = true
+        crosshair.isChecked = true
+
+        val packageName = if (game.selectedItemPosition == 0) {
+            "com.dts.freefireth"
+        } else {
+            "com.dts.freefiremax"
+        }
+
+        val launchIntent =
+            packageManager.getLaunchIntentForPackage(packageName)
+
+        if (launchIntent != null) {
+
+            Toast.makeText(
+                this,
+                "ĐÃ BẬT 3 CHẾ ĐỘ! ĐANG MỞ GAME",
+                Toast.LENGTH_LONG
+            ).show()
+
+            startActivity(launchIntent)
+
+        } else {
+
+            Toast.makeText(
+                this,
+                "CHƯA TÌM THẤY GAME!",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+}
